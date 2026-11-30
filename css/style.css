@@ -93,36 +93,51 @@ a:hover {
   letter-spacing: 0.12em;
 }
 
-/* 素朴なテーブル枠メニュー */
-.nav-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 10px 0 14px;
+/* 素朴なテーブル枠メニュー（SPファースト 3列×2行で6カテゴリ） */
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #889988;
+  border-left: 1px solid #889988;
+  margin: 10px 0 16px;
+}
+
+.nav-item {
+  border-right: 1px solid #889988;
+  border-bottom: 1px solid #889988;
+  background-color: #f4f6f3;
+  text-align: center;
+}
+
+.nav-item a {
+  display: block;
+  padding: 10px 4px;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+  color: #183a21;
+}
+
+.nav-item.active {
+  background-color: #2b5736;
+}
+
+.nav-item.active a {
+  color: #ffffff;
+}
+
+/* SPでも見やすい目立たせ導線リンク */
+.feature-link-box {
+  border: 2px solid #2b5736;
+  background-color: #f4f7f2;
+  padding: 12px 14px;
+  margin: 14px 0;
   font-size: 14px;
 }
 
-.nav-table td {
-  border: 1px solid #889988;
-  background-color: #f4f6f3;
-  text-align: center;
-  padding: 8px 4px;
-  width: 25%;
-}
-
-.nav-table td.active {
-  background-color: #2b5736;
-  color: #ffffff;
+.feature-link-box a {
   font-weight: bold;
-}
-
-.nav-table td.active a {
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.nav-table a {
-  display: block;
-  font-weight: bold;
+  font-size: 15px;
 }
 
 /* 昔ながらの水平線 */

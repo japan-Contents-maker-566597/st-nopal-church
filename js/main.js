@@ -1,9 +1,10 @@
 // 宗教法人 聖ノパル教会 共通スクリプト
-// 1. 更新10回でブラックアウト（粛清記録自動スクロール）
+// 1. 「更新」を10回連続で押した（または同一ページを10回連続リロードした）場合のみブラックアウト
 // 2. 実際に書き込める掲示板（localStorage保存 + 特定ワード自動反応）
 
 (function () {
-  const STORAGE_KEY = "nopal_reload_count";
+  const CONSECUTIVE_KEY = "nopal_consecutive_reloads";
+  const LAST_PATH_KEY = "nopal_last_path";
   const BBS_STORAGE_KEY = "nopal_bbs_posts_v1";
   const THRESHOLD = 10;
 
@@ -68,10 +69,20 @@
     if (resetLink) {
       resetLink.addEventListener("click", (e) => {
         e.preventDefault();
-        localStorage.setItem(STORAGE_KEY, "0");
+        sessionStorage.setItem(CONSECUTIVE_KEY, "0");
         document.body.classList.remove("blackout-mode");
       });
     }
+  }
+
+  function isBrowserReload() {
+    try {
+      const nav = performance.getEntriesByType("navigation");
+      if (nav && nav.length > 0) {
+        return nav[0].type === "reload";
+      }
+    } catch (e) {}
+    return false;
   }
 
   function escapeHtml(str) {
@@ -128,19 +139,33 @@
   document.addEventListener("DOMContentLoaded", () => {
     injectBlackoutScreen();
 
-    // ページ読み込みごとにカウントアップ
-    let count = parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
-    count += 1;
-    localStorage.setItem(STORAGE_KEY, String(count));
+    // 通常のページ遷移ではカウントを0にリセットする。
+    // 「更新」ボタン押下、または同一ページでの連続リロード時のみカウントを増やす。
+    const currentPath = window.location.pathname;
+    const lastPath = sessionStorage.getItem(LAST_PATH_KEY);
+    const viaButton = sessionStorage.getItem("nopal_via_reload_btn") === "1";
+    sessionStorage.removeItem("nopal_via_reload_btn");
+
+    let count = parseInt(sessionStorage.getItem(CONSECUTIVE_KEY) || "0", 10);
+
+    if (lastPath === currentPath && (viaButton || isBrowserReload())) {
+      count += 1;
+    } else {
+      count = 0;
+    }
+
+    sessionStorage.setItem(LAST_PATH_KEY, currentPath);
+    sessionStorage.setItem(CONSECUTIVE_KEY, String(count));
 
     if (count >= THRESHOLD) {
       triggerBlackout();
     }
 
-    // ページ内の [更新] リンクでもカウントが進むようにする
+    // ページ内の [更新] / [掲示板を更新する] リンク
     document.querySelectorAll("[data-reload-trigger]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
+        sessionStorage.setItem("nopal_via_reload_btn", "1");
         window.location.reload();
       });
     });
@@ -196,7 +221,6 @@
         nameInput.value = "";
         bodyInput.value = "";
 
-        // 特定ワード検知時、広報管理室が自動レスを返す
         const autoReply = getAutoReply(body);
         if (autoReply) {
           setTimeout(() => {
