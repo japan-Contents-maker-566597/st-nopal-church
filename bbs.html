@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>信徒掲示板 | 宗教法人 聖ノパル教会</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="marquee-bar">
+      <div class="marquee-track">
+        信徒の皆様による情報交換・体験談の掲示板です。節度あるご投稿をお願いいたします。
+      </div>
+    </div>
+
+    <header class="site-header">
+      <p class="header-sub">自然との調和と心の安らぎを</p>
+      <h1 class="site-title">宗教法人 聖ノパル教会</h1>
+      <p class="site-title-en">CHURCH OF ST. NOPAL</p>
+    </header>
+
+    <nav class="nav-grid" aria-label="メニュー">
+      <div class="nav-item"><a href="index.html">トップ</a></div>
+      <div class="nav-item"><a href="about.html">初めての方へ</a></div>
+      <div class="nav-item"><a href="doctrine.html">教義・御神体</a></div>
+      <div class="nav-item"><a href="archive.html">機関誌</a></div>
+      <div class="nav-item"><a href="https://japan-contents-maker-566597.github.io/takahashi-nopal-blog/" target="_blank" rel="noopener">代表ブログ↗</a></div>
+      <div class="nav-item active"><a href="bbs.html">信徒掲示板</a></div>
+    </nav>
+
+    <h2 class="heisei-h2">■ 信徒掲示板（体験談・交流スレッド）</h2>
+    <p style="font-size: 13px; color: #555555;">
+      ※日頃の実践報告や、行事・お供え物に関する質問などをご自由にお書きください（1〜50件表示中）。
+    </p>
+
+    <div class="bbs-wrap">
+      <p class="bbs-title">【聖ノパル教会】日々の実践・感謝スレッド Part.4</p>
+      <div id="bbs-posts-list"></div>
+      <div class="bbs-actions" style="margin-top: 14px;">
+        <a href="#" data-reload-trigger>[ 掲示板を更新する ]</a>
+      </div>
+    </div>
+
+    <form id="bbs-dummy-form" class="bbs-form-box">
+      <div style="font-weight: bold; margin-bottom: 6px;">■ スレッドへ書き込む</div>
+      <div>
+        <label for="bbs-name-input">お名前：</label><br>
+        <input id="bbs-name-input" type="text" placeholder="省略時は「名無しの迷える羊」">
+      </div>
+      <div>
+        <label for="bbs-body-input">本文：</label><br>
+        <textarea id="bbs-body-input" rows="3" placeholder="実践の感想やご質問などをお書きください"></textarea>
+      </div>
+      <button type="submit">書き込む</button>
+    </form>
+
+    <hr class="heisei-hr">
+
+    <footer class="site-footer">
+      <div class="counter-line">
+        あなたは <span class="counter-num">004829</span> 人目の訪問者です
+        （<a href="#" data-reload-trigger>更新</a>）
+      </div>
+      <div class="partner-line">
+        関連・提携団体：公益社団法人 国土緑化推進機構
+      </div>
+      <div>
+        運営：宗教法人 聖ノパル教会 広報部 ／ 代表：高橋 健一（マテオ・ノパリ）<br>
+        所在地：東京都渋谷区緑ヶ丘 3-14-8（JR渋谷駅より徒歩12分）<br>
+        TEL：03-5555-0192（平日 10:00〜17:00） ／ 最終更新日：2026/12/01
+      </div>
+      <p style="margin-top: 8px; color: #777777;">
+        Copyright &copy; 2004-2026 宗教法人 聖ノパル教会 All Rights Reserved<a href="archive.html" class="secret-dot">.</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

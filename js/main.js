@@ -1,11 +1,11 @@
 // 宗教法人 聖ノパル教会 共通スクリプト
 // 1. 「更新」を10回連続で押した（または同一ページを10回連続リロードした）場合のみブラックアウト
-// 2. 実際に書き込める掲示板（localStorage保存 + 特定ワード自動反応）
+// 2. 50件の伏線入り初期スレッド + 実際に書き込める掲示板（localStorage保存 + 特定ワード自動反応）
 
 (function () {
   const CONSECUTIVE_KEY = "nopal_consecutive_reloads";
   const LAST_PATH_KEY = "nopal_last_path";
-  const BBS_STORAGE_KEY = "nopal_bbs_posts_v1";
+  const BBS_STORAGE_KEY = "nopal_bbs_posts_v2";
   const THRESHOLD = 10;
 
   const APOSTATE_ENTRIES = [
@@ -29,6 +29,60 @@
     { text: "2022/06/27 池田 沙織　緑の戒律を破り続けたため粛清" },
     { text: "2021/10/19 橋本 徹　礼拝堂での祈りを拒絶したため粛清" },
     { text: "2021/03/12 石川 智子　ご神体を侮辱したため粛清" }
+  ];
+
+  // 50件のリアル＆伏線入り掲示板スレッド
+  const INITIAL_BBS_POSTS = [
+    { name: "名無しの羊", time: "2026/10/02(金) 19:12:03", body: "Part.4立てました。今月も穏やかに過ごしましょう。" },
+    { name: "都内在住・M子", time: "2026/10/03(土) 22:41:18", body: "先月から部屋の「北北東」にウチワサボテンを置き始めました。まだ小さいですが、空気が澄んだ気がします。" },
+    { name: "杉並の信徒", time: "2026/10/04(日) 08:15:44", body: ">>2 おめでとうございます！最初は1体でも十分ですが、増えるとさらに安心感がありますよ。" },
+    { name: "会社員・K", time: "2026/10/05(月) 21:03:29", body: "明日から出張なので、緑色のネクタイピンを買いました。身につけていると落ち着きますね。" },
+    { name: "世田谷の主婦", time: "2026/10/07(水) 11:30:12", body: "先日初めて渋谷の本部へ伺いましたが、駅からは少し歩きますね。住宅街の中で静かなところでした。" },
+    { name: "通りすがり", time: "2026/10/08(木) 17:52:01", body: "なんかここ、外から見ると普通の民家というか古い事務所っぽくて最初通り過ぎたｗ" },
+    { name: "古参信徒", time: "2026/10/10(土) 23:18:55", body: "派手な建物にする必要はないと代表（マテオ様）も仰っていますからね。" },
+    { name: "初心者です", time: "2026/10/12(月) 14:22:09", body: "質問なのですが、サボテンの種類は何でもいいのでしょうか？ダイソーのミニサボテンでも大丈夫ですか？" },
+    { name: "広報管理室 ★", time: "2026/10/12(月) 16:05:31", body: ">>8 どのようなサボテンでも大切にお育ていただければ問題ございませんが、可能であれば丸みのある「ウチワサボテン（ノパル）」をおすすめしております。" },
+    { name: "初心者です", time: "2026/10/12(月) 19:44:10", body: ">>9 丁寧なお返事ありがとうございます！週末に園芸店で探してみます。" },
+    { name: "都内在住・M子", time: "2026/10/15(木) 20:11:37", body: "ウチワサボテン、気づいたら3体目になりました…笑 部屋の空気が全然違います。" },
+    { name: "めぐみ", time: "2026/10/18(日) 09:05:12", body: "機関誌『みどりの風』第42号、郵送で届きました！今回の特集も読み応えありました。" },
+    { name: "渋谷区民", time: "2026/10/20(火) 22:34:48", body: "代表の昔のアメブロ、久々に読み返してるけど1998年のメキシコ記事から急に入り込み方がすごいよね。" },
+    { name: "古参信徒", time: "2026/10/21(水) 00:19:04", body: ">>13 テピートの話ですね。2013年に再訪されてから、黒の蠟燭の話が増えて少し驚いた記憶があります。" },
+    { name: "会社員・K", time: "2026/10/23(金) 18:40:22", body: "最近、職場の飲み会でもつい緑色の小物を探してしまいます。ハンカチとかスマホケースとか。" },
+    { name: "名無しの羊", time: "2026/10/25(日) 13:12:59", body: "11月の月例清掃、参加される方いますか？午前9時集合ですよね。" },
+    { name: "杉並の信徒", time: "2026/10/26(月) 07:50:15", body: ">>16 参加予定です！境内の落ち葉がすごい時期なので軍手持っていきます。" },
+    { name: "青年部ウォッチャー", time: "2026/10/28(水) 23:02:41", body: "青年部を取り仕切ってる代表のお嬢さん、昔ミスコン（みどりの女神？）に出てたって本当？すごく綺麗な方だよね。" },
+    { name: "渋谷区民", time: "2026/10/29(木) 01:14:33", body: ">>18 あー、私も噂で聞きました！緑の私物ばっかり持ってる方ですよね。すごく親身に相談に乗ってくれるらしい。" },
+    { name: "通りすがり", time: "2026/10/31(土) 21:45:10", body: "ここって本当にお金取られないの？怪しい壺とか買わされない？" },
+    { name: "古参信徒", time: "2026/11/01(日) 10:20:05", body: ">>20 物品販売はありませんよ。強いて言えばお供えのお酒とかをたまに持っていく人がいるくらいです。" },
+    { name: "メキシコ好き", time: "2026/11/03(火) 16:33:27", body: "オフレンダ（お供え）にテキーラと煙草って、本場のサンタ・ムエルテ信仰そのままで渋いですよね。" },
+    { name: "初心者です", time: "2026/11/05(木) 20:08:19", body: ">>22 えっ、テキーラをお供えするんですか！？飲んじゃダメなんですか？" },
+    { name: "広報管理室 ★", time: "2026/11/06(金) 09:30:00", body: ">>23 特別な祈願の折には、祭壇にお供えしたあとで感謝とともにいただくこともございます。" },
+    { name: "都内在住・M子", time: "2026/11/08(日) 23:51:12", body: "北北東のサボテン、ついに5体目になりました！インスタにも載せようかな〜笑" },
+    { name: "めぐみ", time: "2026/11/10(火) 12:15:44", body: ">>25 5体すごい！私の友達も最近「北北東に置いた」ってストーリー上げてました。" },
+    { name: "匿名希望", time: "2026/11/12(木) 22:05:51", body: "ちょっと相談なのですが、職場の同僚に「サボテンだけは生理的に無理、トゲ見てるとイライラする」と公言している人がいて、話を聞くたびに少し心が痛みます。" },
+    { name: "杉並の信徒", time: "2026/11/13(金) 08:44:19", body: ">>27 わあ…それは少し心配ですね。無理に勧めると余計に反発されることもありますし。" },
+    { name: "広報管理室 ★", time: "2026/11/13(金) 10:12:33", body: ">>27 サボテンの棘を見て苛立ちを覚えるのは、まだ心の調和が整っていない兆候でございます。無理に説得せず、静かに見守って差し上げてください。" },
+    { name: "名無しの羊", time: "2026/11/15(日) 19:27:08", body: "礼拝室の御神体、久しぶりに拝見したけどあの黒いサングラスがやっぱり独特の存在感あるよね。" },
+    { name: "会社員・K", time: "2026/11/16(月) 21:55:30", body: ">>30 あの眼鏡、東京のブランドのやつに似てますよね。お揃いのを買ってる青年部の人もいるとか。" },
+    { name: "喫煙者", time: "2026/11/18(水) 18:10:42", body: "本部って喫煙所ありますか？最近タバコ始めたんですが、お供えついでに一服できるかなと。" },
+    { name: "渋谷区民", time: "2026/11/18(水) 20:04:11", body: ">>32 中庭の隅に灰皿ありましたよ。煙草も供物になるからか、意外と寛容ですよね。" },
+    { name: "めぐみ", time: "2026/11/20(金) 22:30:19", body: "最近TikTokでサボテンダンスみたいなの流行ってません？うちの同期の子もバッグにサボテンつけて踊ってて笑ったｗ" },
+    { name: "青年部ウォッチャー", time: "2026/11/21(土) 00:48:03", body: ">>34 なんか教団の巫女さんの絵も緑だから、そういうのに影響されてるのかと思ってました。" },
+    { name: "メキシコ好き", time: "2026/11/22(日) 15:19:55", body: "今年はアステカの52年周期の節目にあたる年なんですよね。12月は大きな祈願があるのかな。" },
+    { name: "古参信徒", time: "2026/11/23(月) 23:41:28", body: ">>36 詳しくは機関誌にも載らないですが、青年部の方々が年末に向けて何やら準備されているようです。" },
+    { name: "通りすがり", time: "2026/11/24(火) 02:11:09", body: "さっき代表のブログの2013年の記事読んだんだけど、急に怖くない？「土へお還しする」って何のこと？" },
+    { name: "名無しの羊", time: "2026/11/24(火) 11:03:45", body: ">>38 宗教的な比喩ですよ。心が穏やかになるっていう意味だと思います。" },
+    { name: "匿名希望", time: "2026/11/25(水) 21:38:17", body: ">>27の同僚の件、先日青年部のリーダーの方に相談したら「12月の集まりにその方も誘ってみては」と言われました。" },
+    { name: "渋谷区民", time: "2026/11/26(木) 01:22:50", body: ">>40 へえ、親切ですね！ちなみにその時って席順とか決まってるんですか？" },
+    { name: "匿名希望", time: "2026/11/26(木) 19:05:14", body: ">>41 はい、初めての方は落ち着けるように「一番奥の席」に案内する決まりになっているみたいです。" },
+    { name: "メキシコ好き", time: "2026/11/27(金) 23:14:02", body: "一番奥の席って、祭壇でいう特等席ですね。そこでテキーラを酌み交わすのかな。" },
+    { name: "会社員・K", time: "2026/11/28(土) 10:40:33", body: "12月に入ったら、いよいよ年末ですね。緑のアイテム忘れないようにしないと。" },
+    { name: "都内在住・M子", time: "2026/11/28(土) 22:18:49", body: "私も緑のニット買いました！年末の忘年会もそれで行く予定です〜！" },
+    { name: "初心者です", time: "2026/11/29(日) 14:55:21", body: "ウチワサボテン買ってきました！名前が「ノパル」っていうんですね。かわいい。" },
+    { name: "古参信徒", time: "2026/11/29(日) 21:12:07", body: ">>46 大切にしてあげてくださいね。決して疎んだりせず、愛でてあげることが一番です。" },
+    { name: "匿名希望", time: "2026/11/30(月) 08:31:40", body: "今日、御神体と同じ黒のサングラスが届きました。これを掛けて年末の会に参加します。" },
+    { name: "通りすがり", time: "2026/11/30(月) 22:17:52", body: "なんかこのサイト、たまに変な挙動しない？" },
+    { name: "通りすがり", time: "2026/11/30(月) 23:41:09", body: ">>49 それ思った。ここ、「更新」を10回連続で押すと画面が真っ黒になって裏の名簿みたいなの出ない？さっき試したら怖すぎてすぐ閉じたわ…" }
   ];
 
   function triggerBlackout() {
@@ -101,22 +155,29 @@
     return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())}(${days[d.getDay()]}) ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
   }
 
-  function renderUserPosts(container) {
-    const saved = JSON.parse(localStorage.getItem(BBS_STORAGE_KEY) || "[]");
-    saved.forEach((post, idx) => {
-      const num = 6 + idx;
+  function appendPostElement(container, num, post, addDivider) {
+    if (addDivider) {
       const hr = document.createElement("hr");
       hr.className = "heisei-hr";
       hr.style.margin = "10px 0";
-
-      const entry = document.createElement("div");
-      entry.className = "bbs-entry";
-      entry.innerHTML = `
-        <div class="bbs-header">${num} ：<span class="bbs-author">${escapeHtml(post.name)}</span>：${escapeHtml(post.time)}</div>
-        <p class="bbs-text">${escapeHtml(post.body).replace(/\n/g, "<br>")}</p>
-      `;
       container.appendChild(hr);
-      container.appendChild(entry);
+    }
+    const entry = document.createElement("div");
+    entry.className = "bbs-entry";
+    entry.innerHTML = `
+      <div class="bbs-header">${num} ：<span class="bbs-author">${escapeHtml(post.name)}</span>：${escapeHtml(post.time)}</div>
+      <p class="bbs-text">${escapeHtml(post.body).replace(/\n/g, "<br>")}</p>
+    `;
+    container.appendChild(entry);
+  }
+
+  function renderAllBbsPosts(container) {
+    INITIAL_BBS_POSTS.forEach((post, idx) => {
+      appendPostElement(container, idx + 1, post, idx > 0);
+    });
+    const saved = JSON.parse(localStorage.getItem(BBS_STORAGE_KEY) || "[]");
+    saved.forEach((post, idx) => {
+      appendPostElement(container, INITIAL_BBS_POSTS.length + idx + 1, post, true);
     });
   }
 
@@ -161,7 +222,6 @@
       triggerBlackout();
     }
 
-    // ページ内の [更新] / [掲示板を更新する] リンク
     document.querySelectorAll("[data-reload-trigger]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
@@ -170,7 +230,6 @@
       });
     });
 
-    // お問い合わせモーダル
     const modal = document.getElementById("cult-modal");
     const modalClose = document.getElementById("cult-modal-close");
     if (modal && modalClose) {
@@ -183,11 +242,10 @@
       modalClose.addEventListener("click", () => modal.classList.remove("open"));
     }
 
-    // 実際に書き込める掲示板
     const bbsContainer = document.getElementById("bbs-posts-list");
     const bbsForm = document.getElementById("bbs-dummy-form");
     if (bbsContainer && bbsForm) {
-      renderUserPosts(bbsContainer);
+      renderAllBbsPosts(bbsContainer);
 
       bbsForm.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -205,18 +263,8 @@
         saved.push(newPost);
         localStorage.setItem(BBS_STORAGE_KEY, JSON.stringify(saved));
 
-        const num = 5 + saved.length;
-        const hr = document.createElement("hr");
-        hr.className = "heisei-hr";
-        hr.style.margin = "10px 0";
-        const entry = document.createElement("div");
-        entry.className = "bbs-entry";
-        entry.innerHTML = `
-          <div class="bbs-header">${num} ：<span class="bbs-author">${escapeHtml(newPost.name)}</span>：${escapeHtml(newPost.time)}</div>
-          <p class="bbs-text">${escapeHtml(newPost.body).replace(/\n/g, "<br>")}</p>
-        `;
-        bbsContainer.appendChild(hr);
-        bbsContainer.appendChild(entry);
+        const num = INITIAL_BBS_POSTS.length + saved.length;
+        appendPostElement(bbsContainer, num, newPost, true);
 
         nameInput.value = "";
         bodyInput.value = "";
@@ -233,18 +281,8 @@
             currentSaved.push(replyPost);
             localStorage.setItem(BBS_STORAGE_KEY, JSON.stringify(currentSaved));
 
-            const replyNum = 5 + currentSaved.length;
-            const rHr = document.createElement("hr");
-            rHr.className = "heisei-hr";
-            rHr.style.margin = "10px 0";
-            const rEntry = document.createElement("div");
-            rEntry.className = "bbs-entry";
-            rEntry.innerHTML = `
-              <div class="bbs-header">${replyNum} ：<span class="bbs-author">${escapeHtml(replyPost.name)}</span>：${escapeHtml(replyPost.time)}</div>
-              <p class="bbs-text">${escapeHtml(replyPost.body).replace(/\n/g, "<br>")}</p>
-            `;
-            bbsContainer.appendChild(rHr);
-            bbsContainer.appendChild(rEntry);
+            const replyNum = INITIAL_BBS_POSTS.length + currentSaved.length;
+            appendPostElement(bbsContainer, replyNum, replyPost, true);
           }, 1200);
         }
       });
