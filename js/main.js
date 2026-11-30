@@ -242,6 +242,31 @@
       modalClose.addEventListener("click", () => modal.classList.remove("open"));
     }
 
+    // 入信事前アンケート（サボテン苦手選択で不穏メッセージ）
+    const intakeForm = document.getElementById("intake-survey-form");
+    const intakeResult = document.getElementById("intake-result");
+    if (intakeForm && intakeResult) {
+      intakeForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const selected = intakeForm.querySelector('input[name="cactus_feeling"]:checked');
+        const val = selected ? selected.value : "like";
+        intakeResult.style.display = "block";
+        if (val === "hate") {
+          intakeResult.style.borderColor = "#990000";
+          intakeResult.style.backgroundColor = "#fff5f5";
+          intakeResult.style.color = "#880000";
+          intakeResult.innerHTML =
+            "<strong>【受付完了】</strong><br>ご回答ありがとうございます。お住まいの地域および現在の状況を確認いたしました。<strong>近々、青年部の案内人が直接詳細をお伺いに参ります</strong>ので、そのままお待ちください。";
+        } else {
+          intakeResult.style.borderColor = "#2b5736";
+          intakeResult.style.backgroundColor = "#f4f7f2";
+          intakeResult.style.color = "#183a21";
+          intakeResult.innerHTML =
+            "<strong>【受付完了】</strong><br>ご回答ありがとうございます。身の回りの「緑の品」を大切にしながら、穏やかな日々をお過ごしください。";
+        }
+      });
+    }
+
     const bbsContainer = document.getElementById("bbs-posts-list");
     const bbsForm = document.getElementById("bbs-dummy-form");
     if (bbsContainer && bbsForm) {
