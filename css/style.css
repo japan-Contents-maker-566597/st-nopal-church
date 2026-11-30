@@ -1,0 +1,424 @@
+/* ==========================================================================
+   宗教法人 聖ノパル教会 公式ホームページ
+   平成中期（2000年代前半）素朴HTML・ホームページビルダー風スタイルシート
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #efefef;
+  color: #222222;
+  font-family: "MS PGothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+a {
+  color: #0000cc;
+  text-decoration: underline;
+}
+
+a:visited {
+  color: #551a8b;
+}
+
+a:hover {
+  color: #cc0000;
+}
+
+/* 1枚の白いHTML文書 */
+.page-wrapper {
+  max-width: 680px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-left: 1px solid #b0b0b0;
+  border-right: 1px solid #b0b0b0;
+  padding: 12px 16px 28px;
+}
+
+/* 流れるテロップ（控えめ） */
+.marquee-bar {
+  background-color: #f4f7f2;
+  border: 1px solid #99aa99;
+  color: #1f4228;
+  font-size: 13px;
+  padding: 4px 0;
+  margin-bottom: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: heisei-marquee 24s linear infinite;
+}
+
+@keyframes heisei-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ヘッダー */
+.site-header {
+  text-align: center;
+  padding: 10px 4px 12px;
+  border-bottom: 2px solid #2b5736;
+}
+
+.header-sub {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: #445544;
+}
+
+.site-title {
+  margin: 0;
+  font-family: "MS PMincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 26px;
+  letter-spacing: 0.12em;
+  color: #183a21;
+}
+
+.site-title-en {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: #666666;
+  letter-spacing: 0.12em;
+}
+
+/* 素朴なテーブル枠メニュー */
+.nav-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 14px;
+  font-size: 14px;
+}
+
+.nav-table td {
+  border: 1px solid #889988;
+  background-color: #f4f6f3;
+  text-align: center;
+  padding: 8px 4px;
+  width: 25%;
+}
+
+.nav-table td.active {
+  background-color: #2b5736;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.nav-table td.active a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-table a {
+  display: block;
+  font-weight: bold;
+}
+
+/* 昔ながらの水平線 */
+hr.heisei-hr {
+  border: 0;
+  border-top: 1px solid #999999;
+  margin: 20px 0;
+}
+
+/* 見出し */
+h2.heisei-h2 {
+  font-family: "MS PMincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 18px;
+  color: #183a21;
+  border-left: 5px solid #2b5736;
+  border-bottom: 1px solid #cccccc;
+  padding: 4px 8px;
+  margin: 18px 0 12px;
+}
+
+h3.heisei-h3 {
+  font-size: 15px;
+  color: #222222;
+  margin: 16px 0 8px;
+}
+
+/* 素朴な表組 */
+.heisei-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 16px;
+  font-size: 14px;
+}
+
+.heisei-table th,
+.heisei-table td {
+  border: 1px solid #888888;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.heisei-table th {
+  background-color: #eef2ec;
+  color: #183a21;
+  width: 28%;
+  font-weight: bold;
+}
+
+/* 素朴な画像枠 */
+.photo-box {
+  border: 1px solid #888888;
+  background-color: #fafafa;
+  padding: 8px;
+  margin: 12px auto;
+  text-align: center;
+  max-width: 500px;
+}
+
+.photo-box.portrait {
+  max-width: 320px;
+}
+
+.photo-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #cccccc;
+}
+
+.photo-caption {
+  font-size: 12px;
+  color: #555555;
+  margin: 6px 0 0;
+}
+
+/* 教典用の控えめな囲み */
+.scripture-box {
+  border: 1px solid #667766;
+  background-color: #fafbf9;
+  padding: 14px 16px;
+  margin: 14px 0;
+  font-family: "MS PMincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* 2ch / teacup風 掲示板 */
+.bbs-wrap {
+  background-color: #f4f4f4;
+  border: 1px solid #999999;
+  padding: 12px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.bbs-title {
+  font-weight: bold;
+  color: #cc0000;
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.bbs-entry {
+  margin-bottom: 12px;
+}
+
+.bbs-header {
+  font-size: 13px;
+  color: #333333;
+}
+
+.bbs-author {
+  color: #008000;
+  font-weight: bold;
+}
+
+.bbs-text {
+  margin: 4px 0 0 16px;
+  color: #111111;
+}
+
+.bbs-actions {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+/* 素朴なフッター */
+.site-footer {
+  text-align: center;
+  font-size: 12px;
+  color: #444444;
+  padding-top: 8px;
+  line-height: 1.8;
+}
+
+.counter-line {
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.counter-num {
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  background-color: #222222;
+  color: #ffffff;
+  padding: 1px 6px;
+  letter-spacing: 2px;
+}
+
+.partner-line {
+  margin: 10px 0;
+  font-size: 13px;
+  font-weight: bold;
+  color: #183a21;
+}
+
+.secret-dot {
+  color: inherit;
+  text-decoration: none;
+  cursor: text;
+}
+
+.bbs-form-box {
+  margin-top: 12px;
+  padding: 10px;
+  background-color: #efefef;
+  border: 1px solid #bbbbbb;
+  font-size: 13px;
+}
+
+.bbs-form-box input[type="text"],
+.bbs-form-box textarea {
+  width: 100%;
+  max-width: 420px;
+  padding: 5px 6px;
+  font-family: inherit;
+  font-size: 14px;
+  border: 1px solid #888888;
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   ★ギミック：更新10回でブラックアウト（背信者リスト）
+   ========================================================================== */
+body.blackout-mode {
+  background-color: #000000 !important;
+  color: #dd1111 !important;
+}
+
+.blackout-screen {
+  display: none;
+  min-height: 100vh;
+  background-color: #000000;
+  color: #dd1111;
+  font-family: "MS PMincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  padding: 28px 18px;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+body.blackout-mode .page-wrapper {
+  display: none;
+}
+
+body.blackout-mode .blackout-screen {
+  display: block;
+}
+
+.blackout-title {
+  font-size: 22px;
+  letter-spacing: 0.25em;
+  border-bottom: 1px solid #660000;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  color: #ff2222;
+}
+
+.apostate-viewport {
+  height: 62vh;
+  overflow: hidden;
+  border-top: 1px solid #440000;
+  border-bottom: 1px solid #440000;
+  position: relative;
+  margin: 14px 0 22px;
+}
+
+.apostate-scroll-track {
+  animation: apostate-scroll 38s linear infinite;
+}
+
+@keyframes apostate-scroll {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.apostate-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 15px;
+  line-height: 2.1;
+  text-align: left;
+}
+
+.apostate-list li {
+  border-bottom: 1px dotted #2b0000;
+  padding: 5px 8px;
+}
+
+.apostate-target {
+  font-size: 17px;
+  font-weight: bold;
+  color: #ff3b3b;
+  background-color: #160000;
+}
+
+.blackout-reset {
+  margin-top: 18px;
+  font-size: 12px;
+  font-family: "MS PGothic", sans-serif;
+}
+
+.blackout-reset a {
+  color: #551111;
+  text-decoration: none;
+}
+
+/* 簡易アラート代わりの素朴モーダル */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-box {
+  background-color: #ffffff;
+  border: 2px solid #333333;
+  max-width: 400px;
+  width: 100%;
+  padding: 18px;
+  text-align: center;
+  font-size: 14px;
+}
