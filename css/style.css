@@ -368,7 +368,7 @@ body.blackout-mode .blackout-screen {
 }
 
 .apostate-scroll-track {
-  animation: apostate-scroll 38s linear infinite;
+  animation: apostate-scroll 26s linear infinite;
 }
 
 @keyframes apostate-scroll {
